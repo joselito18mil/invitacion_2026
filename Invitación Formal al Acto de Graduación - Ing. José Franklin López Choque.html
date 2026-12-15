@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación Oficial · Acto de Graduación — Ing. José Franklin López Choque</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            crest: ['"Cinzel"', 'Georgia', 'serif'],
+            serifFormal: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sansClean: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navyRoyal: '#0b172a',
+            navyDeep: '#07101f',
+            ivoryPaper: '#fdfbf7',
+            ivoryWarm: '#f6f1e7',
+            goldAntique: '#b8924a',
+            goldFoil: '#d4af37',
+            inkCharcoal: '#1c2434',
+          },
+          keyframes: {
+            sealGlow: {
+              '0%, 100%': { boxShadow: '0 10px 30px rgba(184, 146, 74, 0.35), inset 0 1px 2px rgba(255,255,255,0.4)' },
+              '50%': { boxShadow: '0 14px 42px rgba(212, 175, 55, 0.58), inset 0 1px 3px rgba(255,255,255,0.6)' },
+            },
+            cardUnveil: {
+              '0%': { opacity: '0', transform: 'translateY(14px) scale(0.985)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+          },
+          animation: {
+            sealGlow: 'sealGlow 3.2s ease-in-out infinite',
+            cardUnveil: 'cardUnveil 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html,
+    body {
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 25%, #132544 0%, #0b172a 55%, #060d19 100%);
+      color: #1c2434;
+    }
+
+    /* Fine-Art Paper Grain & Parchment Card */
+    .parchment-card {
+      background-color: #fdfbf7;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(246, 241, 231, 0.68) 100%);
+      box-shadow:
+        0 28px 70px -15px rgba(2, 6, 15, 0.75),
+        0 0 0 1px rgba(184, 146, 74, 0.35);
+    }
+
+    /* Brushed Gold Text Foil */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #9a7432 0%, #d4af37 45%, #8f6b29 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Wax Seal Button */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 30%, #e5c365 0%, #c59b43 45%, #8f6b27 100%);
+      border: 2px solid rgba(253, 251, 247, 0.65);
+    }
+  </style>
+</head>
+<body class="font-sansClean antialiased min-h-screen flex items-center justify-center p-3 sm:p-5 relative overflow-x-hidden selection:bg-[#b8924a] selection:text-white">
+
+  <!-- Subtle Background Golden Shimmer Canvas -->
+  <canvas id="shimmer-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- 1. SEALED FORMAL ENVELOPE / COVER OVERLAY                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="envelope-cover"
+    class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#07101f]/90 backdrop-blur-md transition-all duration-700"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="envelope-heading"
+  >
+    <div class="relative w-full max-w-md rounded-2xl border border-[#b8924a]/45 bg-gradient-to-b from-[#10203a] via-[#0b172a] to-[#081120] p-7 sm:p-9 text-center shadow-[0_30px_80px_rgba(0,0,0,0.85)]">
+      <!-- Inner Fine Gold Frame -->
+      <div class="pointer-events-none absolute inset-3 rounded-xl border border-[#b8924a]/25"></div>
+
+      <!-- Academic Crest Emblem SVG -->
+      <div class="mx-auto mb-4 flex justify-center">
+        <svg viewBox="0 0 88 88" class="w-16 h-16 sm:w-[72px] sm:h-[72px]" aria-hidden="true">
+          <circle cx="44" cy="44" r="39" fill="none" stroke="#b8924a" stroke-width="1" stroke-dasharray="2 3" opacity="0.7" />
+          <circle cx="44" cy="44" r="33" fill="none" stroke="#d4af37" stroke-width="1.4" />
+          <path d="M25 58 C18 48, 19 33, 29 24" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M63 58 C70 48, 69 33, 59 24" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M33 28 H55 V44 C55 54 44 61 44 61 C44 61 33 54 33 44 Z" fill="rgba(212,175,55,0.12)" stroke="#d4af37" stroke-width="1.5" />
+          <text x="44" y="47" text-anchor="middle" fill="#fdfbf7" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="1">USFX</text>
+        </svg>
+      </div>
+
+      <p class="font-sansClean text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#d4af37] font-semibold mb-1.5">
+        INVITACIÓN OFICIAL · ACTO DE GRADUACIÓN
+      </p>
+
+      <h1 id="envelope-heading" class="font-crest text-xl sm:text-2xl font-semibold text-[#fdfbf7] tracking-wide mb-1">
+        José Franklin López Choque
+      </h1>
+
+      <p class="font-serifFormal italic text-base sm:text-lg text-slate-300 mb-6">
+        Ingeniería Electrónica · Facultad FICAM
+      </p>
+
+      <!-- Interactive Wax Seal -->
+      <div class="flex flex-col items-center">
+        <button
+          id="open-seal-btn"
+          type="button"
+          aria-label="Abrir invitación oficial"
+          class="wax-seal animate-sealGlow group relative flex h-20 w-20 sm:h-22 sm:w-22 items-center justify-center rounded-full text-[#0b172a] transition-transform duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <span class="absolute inset-1.5 rounded-full border border-[#0b172a]/25"></span>
+          <span class="font-crest text-lg sm:text-xl font-bold tracking-widest text-[#0b172a] group-hover:scale-105 transition-transform">
+            JFL
+          </span>
+        </button>
+
+        <button
+          id="open-text-btn"
+          type="button"
+          class="mt-4 font-sansClean text-[11px] uppercase tracking-[0.22em] text-[#fdfbf7]/90 hover:text-[#d4af37] transition-colors cursor-pointer"
+        >
+          Toca el sello para abrir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. COMPACT SINGLE-VIEWPORT FORMAL INVITATION CARD                     -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 w-full max-w-[620px] mx-auto my-auto">
+    <article
+      id="invitation-card"
+      class="parchment-card relative rounded-2xl p-5 sm:p-8 md:p-9 text-center overflow-hidden"
+    >
+      <!-- Double Brushed Gold Ornamental Border -->
+      <div class="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-xl border border-[#b8924a]/45"></div>
+      <div class="pointer-events-none absolute inset-[13px] sm:inset-[17px] rounded-[10px] border border-[#b8924a]/20"></div>
+
+      <!-- Subtle Centered Watermark Crest -->
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.045]" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="w-72 h-72">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#8f6b29" stroke-width="2" />
+          <circle cx="100" cy="100" r="76" fill="none" stroke="#8f6b29" stroke-width="1" stroke-dasharray="4 4" />
+          <path d="M72 58 H128 V102 C128 128 100 146 100 146 C100 146 72 128 72 102 Z" fill="none" stroke="#8f6b29" stroke-width="2.5" />
+          <text x="100" y="106" text-anchor="middle" fill="#8f6b29" font-family="Cinzel, serif" font-size="24" font-weight="700">USFX</text>
+        </svg>
+      </div>
+
+      <!-- Top Bar: Replay Seal & Subtle Edit Controls -->
+      <div class="relative z-10 flex items-center justify-between mb-2">
+        <button
+          id="replay-seal-btn"
+          type="button"
+          title="Ver sello de portada"
+          class="inline-flex items-center gap-1 rounded-full border border-[#b8924a]/30 bg-white/75 hover:bg-[#f6f1e7] px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#6e5523] transition-colors cursor-pointer"
+        >
+          <span>✦</span>
+          <span>Sellar</span>
+        </button>
+
+        <!-- Small Gold Academic Emblem -->
+        <svg viewBox="0 0 64 64" class="w-10 h-10 sm:w-11 sm:h-11 mx-auto" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#b8924a" stroke-width="1.2" />
+          <path d="M23 21 H41 V33 C41 41 32 46 32 46 C32 46 23 41 23 33 Z" fill="rgba(184,146,74,0.12)" stroke="#9a7432" stroke-width="1.3" />
+          <text x="32" y="36" text-anchor="middle" fill="#8f6b29" font-family="Cinzel, serif" font-size="8.5" font-weight="700">USFX</text>
+        </svg>
+
+        <button
+          id="toggle-edit-btn"
+          type="button"
+          title="Personalizar fecha, hora, lugar o invitado"
+          class="inline-flex items-center gap-1 rounded-full border border-[#b8924a]/30 bg-white/75 hover:bg-[#f6f1e7] px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#6e5523] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">✎</span>
+          <span id="edit-btn-label">Editar datos</span>
+        </button>
+      </div>
+
+      <!-- Institutional Header -->
+      <header class="relative z-10 space-y-1 mb-3.5 sm:mb-4">
+        <p class="font-crest text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#0b172a] leading-snug">
+          Universidad Mayor, Real y Pontificia de<br class="hidden sm:inline" /> San Francisco Xavier de Chuquisaca
+        </p>
+        <p class="font-sansClean text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8f6b29]">
+          Facultad FICAM · Carrera de Ingeniería Electrónica
+        </p>
+      </header>
+
+      <!-- Thin Ornamental Divider -->
+      <div class="relative z-10 flex items-center justify-center gap-3 my-2.5">
+        <span class="h-px w-14 sm:w-20 bg-gradient-to-r from-transparent to-[#b8924a]/70"></span>
+        <span class="text-[#b8924a] text-xs">❖</span>
+        <span class="h-px w-14 sm:w-20 bg-gradient-to-l from-transparent to-[#b8924a]/70"></span>
+      </div>
+
+      <!-- Optional Personalized Guest Line (Hidden unless edited) -->
+      <p
+        id="guest-salutation-display"
+        class="hidden relative z-10 font-serifFormal italic text-base sm:text-lg text-[#0b172a] font-semibold mb-1"
+      ></p>
+
+      <!-- Formal Invitation Phrasing -->
+      <p class="relative z-10 font-serifFormal text-base sm:text-[18px] text-[#2c3545] leading-relaxed max-w-md mx-auto mb-3 sm:mb-4">
+        Tengo el honor de invitar a usted y familia al Solemne Acto de Graduación y Colación de Grado mediante el cual recibiré el título académico de:
+      </p>
+
+      <!-- Academic Degree & Graduate Name -->
+      <section class="relative z-10 my-3 sm:my-4 space-y-1">
+        <p class="font-crest text-sm sm:text-base font-bold uppercase tracking-[0.24em] gold-foil-text">
+          INGENIERO ELECTRÓNICO
+        </p>
+        <h2 class="font-serifFormal text-3xl sm:text-[38px] font-bold text-[#0b172a] leading-tight tracking-tight">
+          José Franklin López Choque
+        </h2>
+      </section>
+
+      <!-- Thin Ornamental Divider -->
+      <div class="relative z-10 flex items-center justify-center gap-3 my-3">
+        <span class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-[#b8924a]/60"></span>
+        <span class="h-1.5 w-1.5 rotate-45 bg-[#b8924a]"></span>
+        <span class="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-[#b8924a]/60"></span>
+      </div>
+
+      <!-- Structured Ceremony Details Block (Clean 3-Column Balanced Grid: Fecha, Hora, Lugar) -->
+      <section aria-label="Detalles del Acto de Graduación" class="relative z-10 my-3.5 sm:my-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left rounded-xl border border-[#b8924a]/30 bg-white/80 p-3 sm:p-4">
+          <!-- Fecha -->
+          <div class="border-b sm:border-b-0 sm:border-r border-[#b8924a]/20 pb-2 sm:pb-0 sm:pr-2.5">
+            <span class="block font-sansClean text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#8f6b29]">
+              Fecha
+            </span>
+            <p id="val-fecha" class="font-serifFormal text-[15px] sm:text-[16px] font-semibold text-[#0b172a] leading-snug">
+              Viernes, 18 de diciembre de 2026
+            </p>
+          </div>
+
+          <!-- Hora -->
+          <div class="border-b sm:border-b-0 sm:border-r border-[#b8924a]/20 pb-2 sm:pb-0 sm:px-2">
+            <span class="block font-sansClean text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#8f6b29]">
+              Hora
+            </span>
+            <p id="val-hora" class="font-serifFormal text-[15px] sm:text-[16px] font-semibold text-[#0b172a] leading-snug">
+              17:30 hrs.
+            </p>
+          </div>
+
+          <!-- Lugar -->
+          <div class="sm:pl-2">
+            <span class="block font-sansClean text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#8f6b29]">
+              Lugar
+            </span>
+            <p id="val-lugar" class="font-serifFormal text-[15px] sm:text-[16px] font-semibold text-[#0b172a] leading-snug">
+              Facultad FICAM – USFX (Calle Destacamento 317), Sucre, Bolivia
+            </p>
+          </div>
+        </div>
+
+        <!-- Inline Quick Editor Drawer (Compact) -->
+        <form
+          id="editor-drawer"
+          class="hidden mt-3 rounded-xl border border-[#b8924a]/45 bg-[#fdfbf7] p-3.5 text-left shadow-md space-y-2.5"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="inp-invitado" class="block text-[10px] font-semibold uppercase tracking-wider text-[#8f6b29] mb-0.5">
+                Dirigido a (opcional)
+              </label>
+              <input
+                id="inp-invitado"
+                type="text"
+                placeholder="Ej. Estimado(a) Dr. Juan Pérez y Familia"
+                class="w-full rounded-lg border border-[#b8924a]/35 bg-white px-2.5 py-1.5 text-xs text-[#0b172a] focus:border-[#b8924a] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="inp-fecha" class="block text-[10px] font-semibold uppercase tracking-wider text-[#8f6b29] mb-0.5">
+                Fecha
+              </label>
+              <input
+                id="inp-fecha"
+                type="text"
+                class="w-full rounded-lg border border-[#b8924a]/35 bg-white px-2.5 py-1.5 text-xs text-[#0b172a] focus:border-[#b8924a] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="inp-hora" class="block text-[10px] font-semibold uppercase tracking-wider text-[#8f6b29] mb-0.5">
+                Hora
+              </label>
+              <input
+                id="inp-hora"
+                type="text"
+                class="w-full rounded-lg border border-[#b8924a]/35 bg-white px-2.5 py-1.5 text-xs text-[#0b172a] focus:border-[#b8924a] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="inp-lugar" class="block text-[10px] font-semibold uppercase tracking-wider text-[#8f6b29] mb-0.5">
+                Lugar (Sucre, Bolivia)
+              </label>
+              <input
+                id="inp-lugar"
+                type="text"
+                class="w-full rounded-lg border border-[#b8924a]/35 bg-white px-2.5 py-1.5 text-xs text-[#0b172a] focus:border-[#b8924a] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <button
+              id="reset-defaults-btn"
+              type="button"
+              class="text-[11px] text-slate-500 hover:text-[#0b172a] underline cursor-pointer"
+            >
+              Restaurar original
+            </button>
+            <div class="flex items-center gap-2">
+              <button
+                id="cancel-edit-btn"
+                type="button"
+                class="rounded-lg border border-slate-300 px-3 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                class="rounded-lg bg-[#0b172a] px-3.5 py-1 text-[11px] font-semibold text-[#fdfbf7] hover:bg-[#152847] cursor-pointer"
+              >
+                Guardar
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Dignified Closing Gratitude Quote -->
+      <p class="relative z-10 font-serifFormal italic text-[15px] sm:text-[16.5px] text-[#3c4657] max-w-md mx-auto leading-snug mb-4 sm:mb-5">
+        “Con profunda gratitud a Dios, a mi familia y a quienes acompañaron este camino académico.”
+      </p>
+
+      <!-- Single Centered Primary Action Button: Cómo llegar (Sucre, Bolivia) -->
+      <footer class="relative z-10 flex justify-center pt-1">
+        <button
+          id="maps-btn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0b172a] hover:bg-[#142746] border border-[#b8924a]/55 px-7 py-2.5 text-xs sm:text-sm font-semibold text-[#fdfbf7] shadow-sm transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">📍</span>
+          <span>Cómo llegar</span>
+        </button>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Discreet Status Toast -->
+  <div
+    id="status-toast"
+    role="status"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 translate-y-16 opacity-0 pointer-events-none z-50 rounded-full border border-[#b8924a]/50 bg-[#0b172a] px-4 py-2 text-xs font-medium text-[#fdfbf7] shadow-xl transition-all duration-300"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: SHIMMER PARTICLES, SEAL OPEN, INLINE EDIT & SUCRE MAPS    -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------------------------------------------------------
+      // 1. SUBTLE GOLDEN SHIMMER PARTICLES ON CANVAS
+      // -------------------------------------------------------------------
+      const canvas = document.getElementById('shimmer-canvas');
+      const ctx = canvas.getContext('2d');
+      let motes = [];
+
+      function initShimmer() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(42, Math.floor((canvas.width * canvas.height) / 28000));
+        motes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 0.8 + Math.random() * 1.6,
+          vy: -0.12 - Math.random() * 0.22,
+          vx: (Math.random() - 0.5) * 0.14,
+          phase: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      function animateShimmer() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          m.phase += 0.02;
+
+          if (m.y < -10) {
+            m.y = canvas.height + 10;
+            m.x = Math.random() * canvas.width;
+          }
+
+          const alpha = 0.18 + Math.sin(m.phase) * 0.16;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 175, 55, ${Math.max(0.05, alpha)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animateShimmer);
+      }
+
+      window.addEventListener('resize', initShimmer);
+      initShimmer();
+      animateShimmer();
+
+      // -------------------------------------------------------------------
+      // 2. TOAST HELPER
+      // -------------------------------------------------------------------
+      const toastEl = document.getElementById('status-toast');
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('translate-y-16', 'opacity-0');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastEl.classList.add('translate-y-16', 'opacity-0');
+        }, 2600);
+      }
+
+      // -------------------------------------------------------------------
+      // 3. WAX SEAL ENVELOPE OPENING & REPLAY
+      // -------------------------------------------------------------------
+      const envelopeCover = document.getElementById('envelope-cover');
+      const invitationCard = document.getElementById('invitation-card');
+      const openSealBtn = document.getElementById('open-seal-btn');
+      const openTextBtn = document.getElementById('open-text-btn');
+      const replaySealBtn = document.getElementById('replay-seal-btn');
+
+      function openInvitation() {
+        envelopeCover.classList.add('opacity-0', 'pointer-events-none');
+        invitationCard.classList.remove('animate-cardUnveil');
+        void invitationCard.offsetWidth;
+        invitationCard.classList.add('animate-cardUnveil');
+        setTimeout(() => {
+          envelopeCover.classList.add('hidden');
+        }, 650);
+      }
+
+      function closeInvitationToSeal() {
+        envelopeCover.classList.remove('hidden', 'pointer-events-none');
+        requestAnimationFrame(() => {
+          envelopeCover.classList.remove('opacity-0');
+        });
+      }
+
+      openSealBtn.addEventListener('click', openInvitation);
+      openTextBtn.addEventListener('click', openInvitation);
+      replaySealBtn.addEventListener('click', closeInvitationToSeal);
+
+      // -------------------------------------------------------------------
+      // 4. INLINE CEREMONY DETAILS EDITOR
+      // -------------------------------------------------------------------
+      const DEFAULTS = {
+        invitado: '',
+        fecha: 'Viernes, 18 de diciembre de 2026',
+        hora: '17:30 hrs.',
+        lugar: 'Facultad FICAM – USFX (Calle Destacamento 317), Sucre, Bolivia',
+      };
+
+      const guestSalutationDisplay = document.getElementById('guest-salutation-display');
+      const valFecha = document.getElementById('val-fecha');
+      const valHora = document.getElementById('val-hora');
+      const valLugar = document.getElementById('val-lugar');
+
+      const toggleEditBtn = document.getElementById('toggle-edit-btn');
+      const editBtnLabel = document.getElementById('edit-btn-label');
+      const editorDrawer = document.getElementById('editor-drawer');
+      const inpInvitado = document.getElementById('inp-invitado');
+      const inpFecha = document.getElementById('inp-fecha');
+      const inpHora = document.getElementById('inp-hora');
+      const inpLugar = document.getElementById('inp-lugar');
+      const cancelEditBtn = document.getElementById('cancel-edit-btn');
+      const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
+
+      function openEditor() {
+        inpInvitado.value = guestSalutationDisplay.textContent.trim();
+        inpFecha.value = valFecha.textContent.trim();
+        inpHora.value = valHora.textContent.trim();
+        inpLugar.value = valLugar.textContent.trim();
+        editorDrawer.classList.remove('hidden');
+        editBtnLabel.textContent = 'Cerrando';
+        inpInvitado.focus();
+      }
+
+      function closeEditor() {
+        editorDrawer.classList.add('hidden');
+        editBtnLabel.textContent = 'Editar datos';
+      }
+
+      toggleEditBtn.addEventListener('click', () => {
+        if (editorDrawer.classList.contains('hidden')) openEditor();
+        else closeEditor();
+      });
+
+      cancelEditBtn.addEventListener('click', closeEditor);
+
+      resetDefaultsBtn.addEventListener('click', () => {
+        guestSalutationDisplay.textContent = '';
+        guestSalutationDisplay.classList.add('hidden');
+        valFecha.textContent = DEFAULTS.fecha;
+        valHora.textContent = DEFAULTS.hora;
+        valLugar.textContent = DEFAULTS.lugar;
+        inpInvitado.value = '';
+        inpFecha.value = DEFAULTS.fecha;
+        inpHora.value = DEFAULTS.hora;
+        inpLugar.value = DEFAULTS.lugar;
+        showToast('Datos originales restaurados');
+      });
+
+      editorDrawer.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const guestText = inpInvitado.value.trim();
+        if (guestText) {
+          guestSalutationDisplay.textContent = guestText;
+          guestSalutationDisplay.classList.remove('hidden');
+        } else {
+          guestSalutationDisplay.textContent = '';
+          guestSalutationDisplay.classList.add('hidden');
+        }
+
+        valFecha.textContent = inpFecha.value.trim() || DEFAULTS.fecha;
+        valHora.textContent = inpHora.value.trim() || DEFAULTS.hora;
+        valLugar.textContent = inpLugar.value.trim() || DEFAULTS.lugar;
+        closeEditor();
+        showToast('Invitación actualizada');
+      });
+
+      // -------------------------------------------------------------------
+      // 5. GOOGLE MAPS NAVIGATION — ANCHORED TO FACULTAD FICAM, SUCRE, BOLIVIA
+      // -------------------------------------------------------------------
+      document.getElementById('maps-btn').addEventListener('click', () => {
+        const rawLugar = valLugar.textContent.trim();
+        const isDefaultFicam =
+          !rawLugar ||
+          rawLugar.toLowerCase().includes('ficam') ||
+          rawLugar === DEFAULTS.lugar;
+
+        if (isDefaultFicam) {
+          // Exact Place ID & coordinates for Facultad de Ingeniería Mecánica Eléctrica Electrónica USFX (FICAM), Calle Destacamento 317, Sucre, Bolivia
+          const exactSucreFicamUrl =
+            'https://www.google.com/maps/search/?api=1&query=Facultad+de+Ingenier%C3%ADa+Mec%C3%A1nica+El%C3%A9ctrica+Electr%C3%B3nica+USFX+Calle+Destacamento+317+Sucre+Bolivia&query_place_id=ChIJOUhiplLP-5MR0u0DkuLC4Pk';
+          window.open(exactSucreFicamUrl, '_blank', 'noopener,noreferrer');
+        } else {
+          // If the user customized the venue, still anchor the search firmly to Sucre, Bolivia
+          const anchoredQuery = rawLugar.toLowerCase().includes('sucre')
+            ? rawLugar
+            : `${rawLugar}, Sucre, Bolivia`;
+          const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(anchoredQuery)}`;
+          window.open(mapsUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
