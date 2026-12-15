@@ -509,20 +509,20 @@
       const cancelEditBtn = document.getElementById('cancel-edit-btn');
       const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
 
-      function openEditor() {
-        inpInvitado.value = guestSalutationDisplay.textContent.trim();
-        inpFecha.value = valFecha.textContent.trim();
-        inpHora.value = valHora.textContent.trim();
-        inpLugar.value = valLugar.textContent.trim();
-        editorDrawer.classList.remove('hidden');
-        editBtnLabel.textContent = 'Cerrando';
-        inpInvitado.focus();
-      }
+     // function openEditor() {
+      //  inpInvitado.value = guestSalutationDisplay.textContent.trim();
+      //  inpFecha.value = valFecha.textContent.trim();
+      //  inpHora.value = valHora.textContent.trim();
+      //  inpLugar.value = valLugar.textContent.trim();
+      //  editorDrawer.classList.remove('hidden');
+      //  editBtnLabel.textContent = 'Cerrando';
+      //  inpInvitado.focus();
+     // }
 
-      function closeEditor() {
-        editorDrawer.classList.add('hidden');
-        editBtnLabel.textContent = 'Editar datos';
-      }
+      //function closeEditor() {
+      //  editorDrawer.classList.add('hidden');
+      //  editBtnLabel.textContent = 'Editar datos';
+      //}
 
       toggleEditBtn.addEventListener('click', () => {
         if (editorDrawer.classList.contains('hidden')) openEditor();
